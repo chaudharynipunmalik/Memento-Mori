@@ -1,0 +1,89 @@
+/* ==========================================================================
+   responsive.css — breakpoints. Loaded last so it can override component CSS.
+   >= 1280px : one-row dashboard   |  720-1279px : two rows  |  < 720px : stacked
+   ========================================================================== */
+
+@media (max-width: 1279px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand units gear"
+      "stats stats stats";
+  }
+
+  .stat:first-child {
+    padding-left: 4px;
+  }
+}
+
+@media (max-width: 719px) {
+  .app {
+    gap: 10px;
+    padding-top: 10px;
+  }
+
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand gear"
+      "units units"
+      "stats stats";
+    gap: 12px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand__title {
+    font-size: 1.05rem;
+  }
+
+  .unit-switch {
+    display: flex;
+  }
+
+  .unit-switch button {
+    flex: 1;
+    padding: 8px 4px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat,
+  .stat:first-child {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .stat__value {
+    font-size: 1.3rem;
+  }
+
+  .modal__card {
+    padding: 22px 20px 18px;
+  }
+
+  .footbar {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand__subtitle {
+    display: none;
+  }
+
+  .stat__value {
+    font-size: 1.15rem;
+  }
+}

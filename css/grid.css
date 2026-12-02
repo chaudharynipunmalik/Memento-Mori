@@ -1,0 +1,188 @@
+/* ==========================================================================
+   grid.css — the life grid and the three visual states of a cell
+   Sizes (--cell, --gap, --decade, --cols, --label-w) are set by js/grid.js so
+   the whole grid always fits the available width (and height on desktop).
+   ========================================================================== */
+
+.grid-area {
+  flex: none;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8px 6px 4px;
+}
+
+/* Desktop: the grid area takes exactly the leftover height, and grid.js sizes
+   the cells so all rows fit inside it (no page scroll, no horizontal scroll). */
+@media (min-width: 720px) {
+  .app {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .grid-area {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: center;
+  }
+}
+
+.grid {
+  --cell: 10px;
+  --gap: 2px;
+  --decade: 7px;
+  --cols: 52;
+  --label-w: 26px;
+
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: 100%;
+}
+
+/* One row = one year of life (or one decade in "years" view) */
+.row {
+  --h: 200;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.row + .row {
+  margin-top: var(--gap);
+}
+
+.row--decade-end {
+  margin-bottom: var(--decade);
+}
+
+/* ---- Landscape / wide screens: years across (x), weeks down (y) ---------- */
+
+.grid--t {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.grid--t .row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.grid--t .row + .row {
+  margin-top: 0;
+  margin-left: var(--gap);
+}
+
+.grid--t .row--decade-end {
+  margin-bottom: 0;
+  margin-right: calc(var(--decade) - var(--gap));
+}
+
+.grid--t .row-label {
+  width: var(--cell);
+  height: calc(var(--label-h, 16px) - 4px);
+  justify-content: center;
+  overflow: visible;
+}
+
+.grid--t .cells {
+  grid-template-columns: var(--cell);
+}
+
+.row-label {
+  flex: none;
+  width: var(--label-w);
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
+  gap: var(--gap);
+}
+
+/* ---- Cells -------------------------------------------------------------- */
+
+.cell {
+  position: relative;
+  flex: 0 0 var(--cell);
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: calc(var(--cell) * 0.24);
+  transition: transform 0.12s ease;
+}
+
+/* Remaining: empty, translucent "glass" squares with a subtle border */
+.cell.remaining {
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+}
+
+/* Lived: flat filled accent (hue drifts per row via --h) — no per-cell glow */
+.cell.lived {
+  background: hsl(var(--h) 86% 62%);
+}
+
+/* Current: just a different colour — no glow, no enlargement */
+.cell.current {
+  background: var(--current);
+}
+
+/* ---- Hover -------------------------------------------------------------- */
+
+.cell:hover {
+  z-index: 3;
+  transform: scale(1.5);
+}
+
+.cell.remaining:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+.cell.lived:hover {
+  filter: brightness(1.3) saturate(1.1);
+}
+
+.cell.current:hover {
+  transform: none;
+}
+
+/* ---- Density tweaks for very small cells (daily view, small screens) ----- */
+
+.grid[data-density="dense"] .cell {
+  border-radius: 1px;
+}
+
+.grid[data-density="dense"] .cell.remaining {
+  box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, 0.15);
+}
+
+.grid[data-density="dense"] .cell:hover {
+  transform: scale(2.6);
+}
+
+.grid[data-density="dense"] .cell.current,
+.grid[data-density="dense"] .cell.current:hover {
+  transform: none;
+}
+
+.grid[data-density="dense"] .row-label {
+  font-size: 9px;
+}

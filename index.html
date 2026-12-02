@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080d">
+  <title>Memento Mori — Life in Weeks</title>
+  <meta name="description" content="Your life as a live grid of weeks. Remember that you will die.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080d'/%3E%3Crect x='6' y='6' width='8' height='8' rx='2' fill='%237b8cff'/%3E%3Crect x='18' y='6' width='8' height='8' rx='2' fill='%237b8cff'/%3E%3Crect x='6' y='18' width='8' height='8' rx='2' fill='%237b8cff'/%3E%3Crect x='18' y='18' width='8' height='8' rx='2' fill='%23ffb547'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/grid.css">
+  <link rel="stylesheet" href="css/tooltip.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/legend.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Dashboard -->
+    <header class="dashboard">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12M6 21h12"/>
+            <path d="M7 3c0 5 4 6 5 9-1 3-5 4-5 9"/>
+            <path d="M17 3c0 5-4 6-5 9 1 3 5 4 5 9"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand__title">Memento Mori</h1>
+          <div class="brand__subtitle">Life in <span id="brand-unit">weeks</span></div>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Life statistics" aria-live="off">
+        <div class="stat stat--lived">
+          <span class="stat__label" id="label-lived">Weeks lived</span>
+          <span class="stat__value" id="stat-lived">—</span>
+          <span class="stat__sub" id="stat-lived-sub">&nbsp;</span>
+        </div>
+        <div class="stat stat--remaining">
+          <span class="stat__label" id="label-remaining">Weeks remaining</span>
+          <span class="stat__value" id="stat-remaining">—</span>
+          <span class="stat__sub" id="stat-remaining-sub">&nbsp;</span>
+        </div>
+        <div class="stat stat--pct">
+          <span class="stat__label">Percentage lived</span>
+          <span class="stat__value" id="stat-pct">—</span>
+          <span class="stat__bar" aria-hidden="true"><i id="stat-pct-bar"></i></span>
+        </div>
+        <div class="stat stat--current">
+          <span class="stat__label" id="label-countdown">This week ends in</span>
+          <span class="stat__value" id="stat-countdown">—</span>
+          <span class="stat__sub" id="stat-countdown-sub">&nbsp;</span>
+        </div>
+      </section>
+
+      <div class="unit-switch" id="unit-switch" role="group" aria-label="Grid granularity">
+        <button type="button" data-unit="day" aria-pressed="false">Daily</button>
+        <button type="button" data-unit="week" aria-pressed="true">Weekly</button>
+        <button type="button" data-unit="month" aria-pressed="false">Monthly</button>
+        <button type="button" data-unit="year" aria-pressed="false">Yearly</button>
+      </div>
+
+      <button type="button" class="icon-btn" id="settings-btn" aria-label="Settings: date of birth and target lifespan" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.62.8 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.76 0-1.36.41-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Grid -->
+    <main class="grid-area" id="grid-area">
+      <noscript><p class="noscript">This page needs JavaScript to draw your life.</p></noscript>
+    </main>
+
+    <!-- Legend -->
+    <footer class="footbar">
+      <ul class="legend" aria-label="Legend">
+        <li><span class="swatch swatch--lived"></span>Lived</li>
+        <li><span class="swatch swatch--current"></span>Current</li>
+        <li><span class="swatch swatch--remaining"></span>Remaining</li>
+      </ul>
+      <p><span class="hint-hover">Hover</span><span class="hint-touch">Tap</span> any square for its dates · target age <span id="foot-lifespan">70</span></p>
+      <p class="footbar__quote">Remember you must die.</p>
+    </footer>
+  </div>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip" role="tooltip" data-state="remaining">
+    <div class="tooltip__title" data-tt="title"></div>
+    <div class="tooltip__range" data-tt="range"></div>
+    <div class="tooltip__meta">
+      <span class="tooltip__status"><i class="tooltip__dot"></i><span data-tt="status"></span></span>
+      <span class="tooltip__index" data-tt="index"></span>
+    </div>
+  </div>
+
+  <!-- DOB / settings dialog -->
+  <dialog class="modal" id="settings-dialog" aria-labelledby="dialog-title">
+    <form class="modal__card" id="settings-form" novalidate>
+      <p class="modal__eyebrow" id="dialog-eyebrow">Memento mori</p>
+      <h2 class="modal__title" id="dialog-title">How many weeks do you have?</h2>
+      <p class="modal__lead" id="dialog-lead"></p>
+
+      <label class="field">
+        <span>Date of birth</span>
+        <input type="date" id="dob-input" min="1900-01-01" autocomplete="bday" required>
+      </label>
+
+      <label class="field">
+        <span>Target lifespan (years)</span>
+        <input type="number" id="lifespan-input" min="1" max="120" step="1" inputmode="numeric" value="70" required>
+        <div class="field__hint">Defaults to 70. The grid counts toward this age.</div>
+      </label>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+
+      <div class="modal__actions">
+        <button type="button" class="btn btn--link" id="reset-btn" hidden>Reset</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn--ghost" id="cancel-btn" hidden>Cancel</button>
+        <button type="button" class="btn btn--primary" id="save-btn">Show my life</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/life.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/tooltip.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

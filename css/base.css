@@ -1,41 +1,39 @@
 /* ==========================================================================
    base.css — design tokens, reset, page background, app shell
+   Mood: candlelight on dark stone. Warm black, bone and ash, one ember.
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
   /* Surfaces & text */
-  --bg: #07080d;
-  --text: #eef1f8;
-  --text-dim: #a2abc0;
-  --text-faint: #6b7590;
+  --bg: #0a0908;
+  --text: #ece4d4;       /* bone */
+  --text-dim: #a69e8e;   /* ash */
+  --text-faint: #6b6458; /* dust */
 
-  --glass: rgba(255, 255, 255, 0.035);
-  --glass-strong: rgba(255, 255, 255, 0.07);
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --glass: rgba(236, 228, 212, 0.03);
+  --glass-strong: rgba(236, 228, 212, 0.07);
+  --border: rgba(236, 228, 212, 0.1);
+  --border-strong: rgba(236, 228, 212, 0.2);
 
-  /* Lived weeks drift from cyan (birth) to indigo (end of the grid) */
-  --lived-h-start: 188;
-  --lived-h-end: 262;
-  --accent: hsl(228 92% 70%);
-  --accent-2: hsl(176 78% 62%);
+  --accent: #ece4d4;
+  --accent-2: #c9a96e;
 
-  /* The current cell is deliberately a different temperature: warm amber */
-  --current: #ffb547;
-  --current-glow: rgba(255, 181, 71, 0.75);
+  /* The one warm colour: the week you are in right now */
+  --current: #f0872a;
+  --current-glow: rgba(240, 135, 42, 0.6);
 
-  --danger: #ff7a8a;
+  --danger: #d9695f;
 
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
 
   --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino,
-    Georgia, "Times New Roman", serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    ui-serif, Georgia, "Times New Roman", serif;
 
   --pad-x: clamp(12px, 2.4vw, 32px);
 }
@@ -57,10 +55,9 @@ body {
   min-height: 100dvh;
   font-family: var(--font-ui);
   color: var(--text);
+  /* A faint ember glow at the top, like a distant candle. Static, so it is free. */
   background:
-    radial-gradient(1100px 560px at 12% -12%, rgba(123, 140, 255, 0.16), transparent 62%),
-    radial-gradient(900px 520px at 100% 0%, rgba(94, 230, 212, 0.09), transparent 58%),
-    radial-gradient(800px 600px at 50% 120%, rgba(160, 110, 255, 0.07), transparent 60%),
+    radial-gradient(900px 420px at 50% -8%, rgba(240, 135, 42, 0.07), transparent 65%),
     var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -78,7 +75,7 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--text-dim);
   outline-offset: 2px;
 }
 
@@ -91,7 +88,7 @@ input {
   gap: 14px;
   max-width: 1800px;
   margin: 0 auto;
-  padding: 14px var(--pad-x) 12px;
+  padding: 18px var(--pad-x) 14px;
 }
 
 .noscript {

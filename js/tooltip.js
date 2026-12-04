@@ -5,7 +5,7 @@
   "use strict";
   var MM = (window.MM = window.MM || {});
 
-  var STATUS_TEXT = { lived: "Lived", current: "Current", remaining: "Remaining" };
+  var STATUS_TEXT = { lived: "Lived", current: "Now", remaining: "Yet to come" };
 
   function Tooltip(el) {
     this.el = el;
@@ -26,7 +26,7 @@
     var el = this.el;
     this.titleEl.textContent = info.title;
     this.rangeEl.textContent = info.rangeText;
-    this.statusEl.textContent = state === "current" ? "Current " + unitLabel : STATUS_TEXT[state];
+    this.statusEl.textContent = state === "current" ? "Now · this " + unitLabel.toLowerCase() : STATUS_TEXT[state];
     this.indexEl.textContent = unitLabel + " " + (info.index + 1).toLocaleString() + " of " + total.toLocaleString();
     el.dataset.state = state;
 

@@ -30,11 +30,9 @@
   width: min(92vw, 440px);
   padding: 28px 28px 22px;
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(26, 30, 46, 0.97), rgba(14, 17, 27, 0.98));
+  background: #12100e;
   border: 1px solid var(--border-strong);
-  box-shadow:
-    0 30px 90px -20px rgba(0, 0, 0, 0.9),
-    0 0 70px -24px rgba(123, 140, 255, 0.45);
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.95);
 }
 
 .modal__eyebrow {
@@ -42,7 +40,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--current);
 }
 
 .modal__title {
@@ -87,9 +85,9 @@
 }
 
 .field input:focus {
-  border-color: var(--accent);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 0 3px rgba(123, 140, 255, 0.25);
+  border-color: var(--text-dim);
+  background: rgba(236, 228, 212, 0.06);
+  box-shadow: 0 0 0 3px rgba(236, 228, 212, 0.12);
 }
 
 .field__hint {
@@ -135,13 +133,12 @@
 }
 
 .btn--primary {
-  color: #071018;
-  background: linear-gradient(135deg, hsl(228 92% 74%), hsl(176 78% 64%));
-  box-shadow: 0 8px 28px -10px rgba(123, 140, 255, 0.8);
+  color: #0a0908;
+  background: var(--text);
 }
 
 .btn--primary:hover {
-  box-shadow: 0 10px 34px -8px rgba(123, 140, 255, 1);
+  background: #fff6e4;
 }
 
 .btn--ghost {

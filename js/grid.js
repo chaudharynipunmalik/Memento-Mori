@@ -57,7 +57,8 @@
       var rowEl = document.createElement("div");
       rowEl.className = "row";
       var t = rowCount > 1 ? r / (rowCount - 1) : 0;
-      rowEl.style.setProperty("--h", String(Math.round(188 + (262 - 188) * t)));
+      // Older years are dimmer (32%), later years brighter (74%): memory fades
+      rowEl.style.setProperty("--l", Math.round(32 + 42 * t) + "%");
       if (tl.unit !== "year" && (r + 1) % 10 === 0 && r < rowCount - 1) rowEl.classList.add("row--decade-end");
 
       var label = document.createElement("div");

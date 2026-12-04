@@ -1,5 +1,5 @@
 /* ==========================================================================
-   legend.css — footer bar: legend, interaction hint, quote
+   legend.css — footer bar: legend, interaction hint, memento quote
    ========================================================================== */
 
 .footbar {
@@ -7,8 +7,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 22px;
-  padding: 4px 2px 0;
+  gap: 10px 28px;
+  padding: 10px 2px 0;
+  border-top: 1px solid var(--border);
   font-size: 0.74rem;
   color: var(--text-faint);
 }
@@ -37,11 +38,11 @@
   display: inline-block;
   width: 11px;
   height: 11px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .swatch--lived {
-  background: hsl(215 86% 62%);
+  background: hsl(36 14% 52%);
 }
 
 .swatch--current {
@@ -49,8 +50,7 @@
 }
 
 .swatch--remaining {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(236, 228, 212, 0.35);
 }
 
 .hint-touch {
@@ -62,8 +62,25 @@
   .hint-touch { display: inline; }
 }
 
+/* The reminder: serif, italic, rotates daily */
 .footbar__quote {
+  flex: 1 1 280px;
+  max-width: 560px;
+  margin-left: auto !important;
+  text-align: right;
   font-family: var(--font-display);
   font-style: italic;
-  letter-spacing: 0.01em;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.footbar__quote cite {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }

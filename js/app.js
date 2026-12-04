@@ -87,7 +87,7 @@
     els.lived.textContent = nf.format(s.lived);
     els.livedSub.textContent = "of " + nf.format(s.total) + " " + unit.plural.toLowerCase();
     els.remaining.textContent = nf.format(s.remaining);
-    els.remainingSub.textContent = s.current ? "plus the current " + unit.label.toLowerCase() : "to age " + state.lifespan;
+    els.remainingSub.textContent = s.current ? "and this one, slipping away" : "to age " + state.lifespan;
     els.pct.textContent = s.pct.toFixed(2) + "%";
     els.pctBar.style.width = s.pct.toFixed(3) + "%";
 
@@ -99,15 +99,15 @@
       els.countdownSub.textContent = "before birth";
     } else {
       els.countdown.textContent = life.formatCountdown(s.msLeft);
-      els.countdownSub.textContent = Math.floor(s.cellProgress * 100) + "% elapsed";
+      els.countdownSub.textContent = Math.floor(s.cellProgress * 100) + "% already gone";
     }
   }
 
   function updateLabels() {
     var u = life.UNITS[state.unit];
-    els.livedLabel.textContent = u.plural + " lived";
-    els.remainingLabel.textContent = u.plural + " remaining";
-    els.countdownLabel.textContent = "This " + u.label.toLowerCase() + " ends in";
+    els.livedLabel.textContent = u.plural + " gone";
+    els.remainingLabel.textContent = u.plural + " left";
+    els.countdownLabel.textContent = u.label + " gone in";
     $("brand-unit").textContent = u.plural.toLowerCase();
   }
 
@@ -199,7 +199,7 @@
       els.dialogEyebrow.textContent = "Memento mori";
       els.dialogTitle.textContent = "How many weeks do you have?";
       els.dialogLead.textContent =
-        "Enter your date of birth and see your life as a grid of weeks — filled in live, in real time. Stored only in this browser.";
+        "Each square is one week of your life. Some are already gone. Enter your date of birth to see how many are left. Stored only in this browser.";
       els.save.textContent = "Show my life";
       els.cancel.hidden = true;
       els.reset.hidden = true;
@@ -292,7 +292,31 @@
     if (!document.hidden) tick();
   });
 
+  /* ---- Daily reminder ---------------------------------------------------- */
+
+  var QUOTES = [
+    ["Remember you must die.", "Memento mori"],
+    ["While we are postponing, life speeds by.", "Seneca"],
+    ["You may depart from life this very moment. Regulate accordingly what you do and say and think.", "Marcus Aurelius"],
+    ["It is not that we have a short time to live, but that we waste a great deal of it.", "Seneca"],
+    ["Do not act as if you were going to live ten thousand years. Death hangs over you.", "Marcus Aurelius"],
+    ["Let us balance life’s books each day.", "Seneca"]
+  ];
+
+  function showQuote() {
+    var now = new Date();
+    var dayOfYear = Math.floor((life.startOfDay(now) - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    var q = QUOTES[dayOfYear % QUOTES.length];
+    var el = $("quote");
+    el.textContent = "“" + q[0] + "”";
+    var cite = document.createElement("cite");
+    cite.textContent = q[1];
+    el.appendChild(cite);
+  }
+
   /* ---- Boot -------------------------------------------------------------- */
+
+  showQuote();
 
   if (hasValidState()) {
     rebuild();

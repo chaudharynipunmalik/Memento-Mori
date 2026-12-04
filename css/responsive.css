@@ -12,14 +12,14 @@
   }
 
   .stat:first-child {
-    padding-left: 4px;
+    padding-left: 2px;
   }
 }
 
 @media (max-width: 719px) {
   .app {
     gap: 10px;
-    padding-top: 10px;
+    padding-top: 12px;
   }
 
   .dashboard {
@@ -29,21 +29,17 @@
       "units units"
       "stats stats";
     gap: 12px;
-    padding: 12px;
-    border-radius: 16px;
-  }
-
-  .brand__mark {
-    width: 34px;
-    height: 34px;
+    padding-bottom: 14px;
   }
 
   .brand__title {
-    font-size: 1.05rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
   }
 
   .unit-switch {
     display: flex;
+    justify-content: space-between;
   }
 
   .unit-switch button {
@@ -51,21 +47,39 @@
     padding: 8px 4px;
   }
 
+  /* Hero number on its own line, the other three underneath */
   .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 8px;
+    align-items: start;
   }
 
   .stat,
   .stat:first-child {
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.03);
+    padding: 0 0 0 10px;
+    border-left: 1px solid var(--border);
+  }
+
+  .stat--remaining {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
   }
 
   .stat__value {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
+  }
+
+  .stat--remaining .stat__value {
+    font-size: 2.6rem;
+  }
+
+  .stat__label {
+    letter-spacing: 0.12em;
+  }
+
+  .stat__sub {
+    white-space: normal;
   }
 
   .modal__card {
@@ -76,14 +90,18 @@
     justify-content: center;
     text-align: center;
   }
+
+  .footbar__quote {
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0 !important;
+    text-align: center;
+    order: -1;
+  }
 }
 
 @media (max-width: 380px) {
   .brand__subtitle {
     display: none;
-  }
-
-  .stat__value {
-    font-size: 1.15rem;
   }
 }
